@@ -1,0 +1,120 @@
+{
+  "tables": {
+    "sales": {
+      "description": "Liquor sales made by Iowa Class E liquor licenses (grocery, liquor and conveinence stores) from the state, by product and purchase date. Amounts reflect what stores bought, not consumer retail prices.",
+      "grain": "One row per product line item on a store purchase invoice.",
+      "notes": [
+        "Covers purchases from January 2024 through December 2024.",
+        "Counting rows counts line items, not invoices or stores. Use COUNT(DISTINCT...) for those.",
+        "Per bottle price is not stored. Average price per bottle = SUM(sales_dollars) / SUM(sales_bottles)."
+      ],
+      "columns": {
+        "invoice_id": {
+          "description": "Unique identifier for each invoice",
+          "role": "identifier",
+          "sensitive": false
+        },
+        "ordered_on": {
+          "description": "Date invoice was created",
+          "role": "date",
+          "sensitive": false
+        },
+        "store_no": {
+          "description": "Unique identifier for identifying a store",
+          "role": "identifier",
+          "sensitive": false
+        },
+        "store_name": {
+          "description": "Name of the store where the invoice originated",
+          "role": "dimension",
+          "sensitive": false
+        },
+        "store_address": {
+          "description": "Street address where the store is located",
+          "role": "dimension",
+          "sensitive": false
+        },
+        "store_city": {
+          "description": "City where the store is located",
+          "role": "dimension",
+          "sensitive": false
+        },
+        "store_zip_code": {
+          "description": "Zip code where the store is located",
+          "role": "dimension",
+          "sensitive": false
+        },
+        "county_fips_code": {
+          "description": "Five digit FIPS code of the store's county: a 2 digit state code (19 for Iowa) plus a 3 digit county code. Standard key for joining to Census and other county level data.",
+          "role": "identifier",
+          "sensitive": false
+        },
+        "county_name": {
+          "description": "Name of the county where the store is located",
+          "role": "dimension",
+          "sensitive": false
+        },
+        "category_code": {
+          "description": "Code to identify the type of liquor that was purchased",
+          "role": "identifier",
+          "sensitive": false
+        },
+        "category_name": {
+          "description": "Name of the category that the liquor purchased applies to",
+          "role": "dimension",
+          "sensitive": false
+        },
+        "vendor_number": {
+          "description": "Identifier for the vendor that made the sale of the liquor",
+          "role": "identifier",
+          "sensitive": false
+        },
+        "vendor_name": {
+          "description": "Name of the vendor that made the sale of the liquor",
+          "role": "dimension",
+          "sensitive": false
+        },
+        "item_no": {
+          "description": "Item number for the individual liquor product ordered",
+          "role": "dimension",
+          "sensitive": false
+        },
+        "im_desc": {
+          "description": "Description of the original liquor product ordered",
+          "role": "dimension",
+          "sensitive": false
+        },
+        "pack": {
+          "description": "The number of bottles in a case for the liquor ordered",
+          "role": "dimension",
+          "sensitive": false
+        },
+        "bottle_volume_ml": {
+          "description": "Volume of liquor in each bottle of liquor ordered in milliliters",
+          "role": "dimension",
+          "sensitive": false
+        },
+        "sales_bottles": {
+          "description": "Total number of bottles included in the purchase",
+          "role": "measure",
+          "sensitive": false
+        },
+        "sales_dollars": {
+          "description": "Total cost of liquor order (total number of bottles multiplied by the state's bottle retail price)",
+          "role": "measure",
+          "sensitive": false
+        },
+        "sales_liters": {
+          "description": "Total volume of liquor included in purchase measured in liters",
+          "role": "measure",
+          "sensitive": false
+        },
+        "sales_gallons": {
+          "description": "Total volume of liquor included in purchase measured in gallons",
+          "role": "measure",
+          "sensitive": false
+        }
+      }
+    }
+  }
+}

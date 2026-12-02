@@ -3,10 +3,15 @@ import duckdb
 
 pattern = sys.argv[1] if len(sys.argv) > 1 else "data/*liquor_*.csv"
 con = duckdb.connect("data/liquor.duckdb")
+
+# Entirely NULL in the 2024 source data, so they are left out (see DECISIONS.md)
+EMPTY_COLUMNS = ["state_bottle_cost", "state_bottle_retail"]
+
 con.execute(
     f"""
     CREATE OR REPLACE TABLE sales AS
-    SELECT * FROM read_csv(
+    SELECT * EXCLUDE ({", ".join(EMPTY_COLUMNS)}) 
+    FROM read_csv(
         '{pattern}',
         normalize_names=true,
         union_by_name=true,
