@@ -31,7 +31,7 @@ Requires macOS or Linux, [Homebrew](https://brew.sh) (or another way to install 
 
 ```bash
 brew install uv
-git clone <your-repo-url>
+git clone https://github.com/klowes1/ai-data-factory
 cd ai-data-factory
 uv sync
 ```
